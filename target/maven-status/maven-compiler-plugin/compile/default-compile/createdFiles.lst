@@ -1,0 +1,5 @@
+com\veterinaria\inventario\model\Category.class
+com\veterinaria\inventario\InventarioApplication.class
+com\veterinaria\inventario\model\Product.class
+com\veterinaria\inventario\controller\CategoryController.class
+com\veterinaria\inventario\repository\CategoryRepository.class

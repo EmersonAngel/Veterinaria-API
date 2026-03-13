@@ -1,0 +1,106 @@
+{
+  "info": {
+    "name": "Vet Inventory Reactivo (Spring Boot Final)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "categoryId", "value": "1" },
+    { "key": "productId", "value": "1" },
+    { "key": "entryInvoiceId", "value": "1" },
+    { "key": "movementId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "Create Category",
+          "event": [{
+            "listen": "test",
+            "script": { "exec": ["var json = pm.response.json(); if(json.id) pm.collectionVariables.set('categoryId', json.id);"] }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Vacunas\",\n  \"description\": \"Biologicos y vacunas\"\n}"
+            },
+            "url": "{{baseUrl}}/categories"
+          }
+        },
+        {
+          "name": "List Categories",
+          "request": { "method": "GET", "url": "{{baseUrl}}/categories" }
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Create Product",
+          "event": [{
+            "listen": "test",
+            "script": { "exec": ["var json = pm.response.json(); if(json.id) pm.collectionVariables.set('productId', json.id);"] }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Vacuna Antirrabica\",\n  \"sku\": \"VAC-AR-001\",\n  \"description\": \"Dosis anual\",\n  \"species\": \"Canino\",\n  \"batch\": \"B2026\",\n  \"expiryDate\": \"2027-01-15T00:00:00\",\n  \"price\": 25.5,\n  \"stock\": 0,\n  \"categoryId\": {{categoryId}}\n}"
+            },
+            "url": "{{baseUrl}}/products"
+          }
+        },
+        {
+          "name": "List Products",
+          "request": { "method": "GET", "url": "{{baseUrl}}/products" }
+        }
+      ]
+    },
+    {
+      "name": "Entry Invoices",
+      "item": [
+        {
+          "name": "Create Entry Invoice",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"number\": \"FAC-1001\",\n  \"supplierName\": \"Distribuidora Veterinaria\",\n  \"invoiceDate\": \"2026-02-23T00:00:00\",\n  \"note\": \"Compra inicial\",\n  \"items\": [\n    {\n      \"productId\": {{productId}},\n      \"quantity\": 50,\n      \"unitPrice\": 18.5\n    }\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/entry-invoices"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Movements",
+      "item": [
+        {
+          "name": "Create Exit Movement",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": {{productId}},\n  \"type\": \"EXIT\",\n  \"quantity\": 2,\n  \"note\": \"Venta directa\",\n  \"reference\": \"Ticket-001\"\n}"
+            },
+            "url": "{{baseUrl}}/movements"
+          }
+        }
+      ]
+    }
+  ]
+}
